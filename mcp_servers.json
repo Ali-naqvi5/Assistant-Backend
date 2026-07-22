@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+
+    "search": {
+      "command": "uvx",
+      "args": ["duckduckgo-mcp-server"]
+    },
+
+    "github": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e", "GITHUB_TOOLSETS",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "requiresEnv": ["GITHUB_PERSONAL_ACCESS_TOKEN"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}",
+        "GITHUB_TOOLSETS": "${GITHUB_TOOLSETS:-repos}"
+      }
+    },
+
+    "google_workspace": {
+      "transport": "streamable_http",
+      "url": "${WORKSPACE_MCP_URL:-http://localhost:8000/mcp}",
+      "requiresEnv": ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET"]
+    }
+  }
+}

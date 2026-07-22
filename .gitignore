@@ -1,0 +1,14 @@
+# secrets & credentials
+.env
+client_secret.json
+credentials.json
+.credentials/
+# Google Workspace MCP OAuth token cache (~/.google_workspace_mcp/ by default;
+# ignore a local copy too if you relocate it here)
+.google_workspace_mcp/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
