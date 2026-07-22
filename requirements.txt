@@ -9,8 +9,4 @@ langgraph==1.2.9               # execution engine + MemorySaver (session memory)
 langchain-mcp-adapters==0.3.0  # MultiServerMCPClient: MCP tools -> LangChain tools
 langchain-google-genai==4.2.7  # Gemini chat model
 
-# MCP servers are NOT Python deps — they are launched as subprocesses:
-#   fetch            -> uvx mcp-server-fetch          (needs `uv`)
-#   search           -> uvx duckduckgo-mcp-server     (needs `uv`, no auth)
-#   google_workspace -> uvx workspace-mcp             (needs `uv` + Google OAuth)
-#   github           -> docker run ghcr.io/github/github-mcp-server  (needs Docker + PAT)
+
